@@ -1,0 +1,1 @@
+# Bloopy ProGuard Rules
