@@ -274,7 +274,7 @@ fun HomeScreen(
                 ) {
                     Text(
                         text = "Made by Ayush Anand · ",
-                        color = BloopyColors.InkSlate.copy(alpha = 0.7f),
+                        color = BloopyColors.OceanBlue.copy(alpha = 0.75f),
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Medium
                     )
