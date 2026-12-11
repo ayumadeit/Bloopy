@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bloopy — Pocket Water Ring Toss</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #FFFDF7;
+      --bg-mid: #DDF7FA;
+      --bg-bot: #EAE4FF;
+      --ocean: #0284C7;
+      --ocean-dark: #0369A1;
+      --pink: #FF6B9D;
+      --yellow: #FACC15;
+      --mint: #34D399;
+      --ink: #0F172A;
+      --muted: #475569;
+      --card: rgba(255, 255, 255, 0.82);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(165deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .bubbles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9), rgba(56,189,248,0.18));
+      border: 1.5px solid rgba(255,255,255,0.65);
+      animation: floatUp 12s infinite ease-in-out;
+    }
+
+    .bubble:nth-child(1) { width: 90px; height: 90px; left: 8%; top: 18%; animation-delay: 0s; }
+    .bubble:nth-child(2) { width: 52px; height: 52px; right: 12%; top: 24%; animation-delay: 2.5s; }
+    .bubble:nth-child(3) { width: 120px; height: 120px; right: 6%; bottom: 14%; animation-delay: 4.2s; }
+    .bubble:nth-child(4) { width: 64px; height: 64px; left: 14%; bottom: 20%; animation-delay: 1.4s; }
+
+    @keyframes floatUp {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-18px) scale(1.04); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 20px 48px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 48px;
+    }
+
+    .brand {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--ocean);
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill-link {
+      text-decoration: none;
+      color: var(--ink);
+      background: var(--card);
+      border: 1.5px solid rgba(2, 132, 199, 0.2);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      backdrop-filter: blur(8px);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .pill-link:hover {
+      transform: translateY(-2px);
+      border-color: var(--ocean);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+      margin-bottom: 56px;
+    }
+
+    @media (max-width: 780px) {
+      .hero { grid-template-columns: 1fr; text-align: center; }
+      .cta-group { justify-content: center; }
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(250, 204, 21, 0.28);
+      border: 1.5px solid var(--yellow);
+      color: #854D0E;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      line-height: 1.08;
+      margin-bottom: 16px;
+      color: var(--ink);
+    }
+
+    h1 span { color: var(--ocean); }
+
+    .subtitle {
+      font-size: 1.08rem;
+      line-height: 1.6;
+      color: var(--muted);
+      margin-bottom: 28px;
+      max-width: 500px;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--ocean), #0EA5E9);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.05rem;
+      padding: 15px 28px;
+      border-radius: 18px;
+      box-shadow: 0 10px 24px rgba(2, 132, 199, 0.32);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(2, 132, 199, 0.4);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 14px 22px;
+      border-radius: 18px;
+      border: 1.5px solid rgba(15, 23, 42, 0.12);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-secondary:hover { transform: translateY(-2px); }
+
+    .console-card {
+      background: linear-gradient(180deg, #E0F2FE 0%, #BAE6FD 100%);
+      border: 4px solid #FFFFFF;
+      border-radius: 36px;
+      padding: 24px;
+      box-shadow: 0 20px 45px rgba(2, 132, 199, 0.18);
+      position: relative;
+    }
+
+    .tank {
+      background: linear-gradient(180deg, #7DD3FC 0%, #38BDF8 100%);
+      border-radius: 24px;
+      height: 240px;
+      position: relative;
+      overflow: hidden;
+      border: 3px solid rgba(255, 255, 255, 0.7);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      padding-bottom: 18px;
+    }
+
+    .peg {
+      width: 12px;
+      height: 110px;
+      background: linear-gradient(90deg, #FDE047, #EAB308);
+      border-radius: 8px;
+      position: relative;
+    }
+
+    .ring {
+      position: absolute;
+      width: 44px;
+      height: 16px;
+      border-radius: 999px;
+      border: 5px solid var(--pink);
+      left: 50%;
+      transform: translateX(-50%);
+      animation: bobRing 3s infinite ease-in-out;
+    }
+
+    .ring.r1 { bottom: 22px; border-color: var(--pink); animation-delay: 0s; }
+    .ring.r2 { bottom: 44px; border-color: var(--mint); animation-delay: 0.5s; }
+    .ring.r3 { top: 45px; left: 26%; border-color: var(--yellow); animation-delay: 1s; }
+
+    @keyframes bobRing {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-8px); }
+    }
+
+    .console-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 18px;
+      padding: 0 12px;
+    }
+
+    .c-btn {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      box-shadow: 0 6px 0 rgba(0,0,0,0.12);
+    }
+
+    .c-btn.left { background: var(--pink); }
+    .c-btn.right { background: var(--yellow); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 48px;
+    }
+
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    }
+
+    .card h3 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      color: var(--ocean-dark);
+    }
+
+    .card p {
+      font-size: 0.94rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--muted);
+      padding-top: 16px;
+      border-top: 1px solid rgba(15, 23, 42, 0.08);
+    }
+
+    footer a {
+      color: var(--ocean);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="bubbles">
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+  </div>
+
+  <div class="container">
+    <header>
+      <div class="brand">🫧 Bloopy</div>
+      <a class="pill-link" href="https://github.com/ayumadeit/Bloopy" target="_blank" rel="noopener">GitHub Repo ↗</a>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="badge">Android APK • Free &amp; Open Source</div>
+        <h1>The classic <span>water ring toss</span> in your pocket.</h1>
+        <p class="subtitle">
+          Press the buttons, ride the water jets, and land every floating ring on the pegs.
+          Built with Jetpack Compose and custom water physics.
+        </p>
+        <div class="cta-group">
+          <a class="btn-primary" href="https://github.com/ayumadeit/Bloopy/releases/latest/download/app-debug.apk">
+            ⬇ Download APK
+          </a>
+          <a class="btn-secondary" href="https://github.com/ayumadeit" target="_blank" rel="noopener">
+            @ayumadeit
+          </a>
+        </div>
+      </div>
+
+      <div class="console-card" aria-hidden="true">
+        <div class="tank">
+          <div class="ring r3"></div>
+          <div class="peg">
+            <div class="ring r1"></div>
+            <div class="ring r2"></div>
+          </div>
+          <div class="peg"></div>
+        </div>
+        <div class="console-buttons">
+          <div class="c-btn left"></div>
+          <div class="c-btn right"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>💧 Real Water Physics</h3>
+        <p>Buoyancy, drag, and dual air-jet impulses simulate the nostalgic handheld water chamber.</p>
+      </div>
+      <div class="card">
+        <h3>🎨 Customise Everything</h3>
+        <p>Unlock and switch handheld shell themes, ring styles, and sound/haptic preferences.</p>
+      </div>
+      <div class="card">
+        <h3>📲 Easy Sideload</h3>
+        <p>Tap <strong>Download APK</strong> above, open the file on Android, and allow install from your browser.</p>
+      </div>
+    </section>
+
+    <footer>
+      Made by <strong>Ayush Anand</strong> · <a href="https://github.com/ayumadeit" target="_blank" rel="noopener">github.com/ayumadeit</a>
+    </footer>
+  </div>
+</body>
+</html>
