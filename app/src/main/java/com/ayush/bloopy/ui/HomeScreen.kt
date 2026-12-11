@@ -48,8 +48,10 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ayush.bloopy.R
@@ -66,6 +68,7 @@ fun HomeScreen(
     onToggleHaptics: (Boolean) -> Unit,
     onUiTapSound: () -> Unit
 ) {
+    val uriHandler = LocalUriHandler.current
     var showLevelsDialog by remember { mutableStateOf(false) }
     var showSettingsDialog by remember { mutableStateOf(false) }
 
@@ -260,6 +263,31 @@ fun HomeScreen(
                             showSettingsDialog = true
                         },
                         modifier = Modifier.weight(1f)
+                    )
+                }
+
+                // Attribution & GitHub link
+                Row(
+                    modifier = Modifier.padding(top = 4.dp),
+                    horizontalArrangement = Arrangement.Center,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = "Made by Ayush Anand · ",
+                        color = BloopyColors.InkSlate.copy(alpha = 0.7f),
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Medium
+                    )
+                    Text(
+                        text = "github.com/ayumadeit",
+                        color = BloopyColors.OceanBlue,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        textDecoration = TextDecoration.Underline,
+                        modifier = Modifier.clickable {
+                            onUiTapSound()
+                            uriHandler.openUri("https://github.com/ayumadeit")
+                        }
                     )
                 }
             }
