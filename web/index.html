@@ -336,6 +336,113 @@
       font-weight: 500;
     }
 
+    /* Section Headings */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+
+    .section-tag {
+      font-family: 'Silkscreen', monospace;
+      font-size: 0.7rem;
+      background: var(--yellow);
+      border: 2px solid var(--ink);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Screenshots Gallery */
+    .shots-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .shot-card {
+      background: var(--white);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      border-radius: 24px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .shot-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 16px;
+      border: 2px solid var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .shot-label {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+
+    /* Install Guide */
+    .install-box {
+      background: var(--white);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      border-radius: 24px;
+      padding: 22px;
+      margin-bottom: 32px;
+    }
+
+    .steps-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .step-item {
+      background: var(--cream);
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--cyan);
+      border: 2px solid var(--ink);
+      font-family: 'Silkscreen', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .step-item h4 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.02rem;
+      margin-bottom: 4px;
+    }
+
+    .step-item p {
+      font-size: 0.88rem;
+      line-height: 1.45;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
     /* Creator Footer Card */
     .creator-card {
       background: var(--lavender);
@@ -392,6 +499,8 @@
       .cta-group { flex-direction: column; width: 100%; }
       .btn-download, .btn-outline { width: 100%; }
       .grid { grid-template-columns: 1fr; gap: 14px; }
+      .shots-grid { grid-template-columns: 1fr; gap: 14px; }
+      .steps-list { grid-template-columns: 1fr; gap: 12px; }
       .creator-card { flex-direction: column; text-align: center; }
       .social-row { justify-content: center; width: 100%; }
     }
@@ -459,6 +568,51 @@
         <div class="card-icon">📲</div>
         <h3>1-Tap Sideload</h3>
         <p>Tap <strong>Download APK</strong>, open the file on Android, and allow install from your browser.</p>
+      </div>
+    </section>
+
+    <section aria-label="App Screenshots">
+      <div class="section-head">
+        <h2 class="section-title">Inside Bloopy</h2>
+        <span class="section-tag">SCREENSHOTS</span>
+      </div>
+      <div class="shots-grid">
+        <div class="shot-card">
+          <img src="screenshots/home.jpg" alt="Bloopy Home Screen" loading="lazy" />
+          <div class="shot-label">Home &amp; Levels</div>
+        </div>
+        <div class="shot-card">
+          <img src="screenshots/gameplay.jpg" alt="Bloopy Water Ring Toss Gameplay" loading="lazy" />
+          <div class="shot-label">Water Ring Toss</div>
+        </div>
+        <div class="shot-card">
+          <img src="screenshots/customise.jpg" alt="Bloopy Customise Phone Screen" loading="lazy" />
+          <div class="shot-label">Customise Shell</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="install-box" aria-label="How to Install APK">
+      <div class="section-head" style="margin-bottom: 4px;">
+        <h2 class="section-title">How to Install the APK</h2>
+        <span class="section-tag" style="background: var(--mint);">ANDROID</span>
+      </div>
+      <div class="steps-list">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <h4>Download</h4>
+          <p>Tap <strong>Download APK</strong> above to save <code>app-debug.apk</code> to your Android phone.</p>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <h4>Allow Install</h4>
+          <p>Open the downloaded file. If prompted, tap <strong>Settings</strong> and enable <em>Allow from this source</em>.</p>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <h4>Play Bloopy!</h4>
+          <p>Tap <strong>Install</strong>, open Bloopy from your home screen, and start tossing rings.</p>
+        </div>
       </div>
     </section>
 
