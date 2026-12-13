@@ -698,8 +698,7 @@
       const root = document.documentElement;
       const btn = document.getElementById('themeToggle');
       const saved = localStorage.getItem('bloopy-theme');
-      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      const initial = saved || (prefersDark ? 'dark' : 'light');
+      const initial = saved || 'light';
 
       function applyTheme(theme) {
         root.setAttribute('data-theme', theme);
