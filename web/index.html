@@ -25,6 +25,25 @@
       --border: 2.5px solid var(--ink);
       --shadow: 4px 4px 0px var(--ink);
       --shadow-lg: 6px 6px 0px var(--ink);
+      --card-c1: #FFF5F8;
+      --card-c2: #FEFCE8;
+      --card-c3: #F0FDF4;
+      --shadow-color: #111827;
+    }
+
+    [data-theme="dark"] {
+      --cream: #0B1120;
+      --grid: rgba(248, 250, 252, 0.06);
+      --ink: #F8FAFC;
+      --muted: #CBD5E1;
+      --white: #1E293B;
+      --card-c1: #2D1B2E;
+      --card-c2: #2B2616;
+      --card-c3: #132A24;
+      --shadow-color: #020617;
+      --border: 2.5px solid #F8FAFC;
+      --shadow: 4px 4px 0px #020617;
+      --shadow-lg: 6px 6px 0px #020617;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -307,9 +326,51 @@
       padding: 20px;
     }
 
-    .card.c1 { background: #FFF5F8; }
-    .card.c2 { background: #FEFCE8; }
-    .card.c3 { background: #F0FDF4; }
+    .card.c1 { background: var(--card-c1); }
+    .card.c2 { background: var(--card-c2); }
+    .card.c3 { background: var(--card-c3); }
+
+    [data-theme="dark"] .highlight,
+    [data-theme="dark"] .brand-tag,
+    [data-theme="dark"] .pixel-kicker,
+    [data-theme="dark"] .section-tag,
+    [data-theme="dark"] .c-label,
+    [data-theme="dark"] .step-num {
+      color: #111827;
+    }
+
+    [data-theme="dark"] .creator-card {
+      background: #4C1D95;
+    }
+
+    [data-theme="dark"] .social-pill,
+    [data-theme="dark"] .pill-btn,
+    [data-theme="dark"] .btn-outline {
+      background: #0F172A;
+      color: #F8FAFC;
+      border-color: #F8FAFC;
+    }
+
+    .theme-toggle {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--cream);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0 var(--shadow-color);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      font-family: inherit;
+      transition: transform 0.12s ease;
+    }
+
+    .theme-toggle:hover {
+      transform: translate(-1px, -1px);
+    }
 
     .card-icon {
       display: inline-flex;
@@ -516,6 +577,7 @@
         <span class="brand-tag">APK</span>
       </div>
       <div class="nav-links">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">🌙</button>
         <a class="pill-btn" href="https://github.com/ayumadeit/Bloopy" target="_blank" rel="noopener">Repo ↗</a>
       </div>
     </header>
@@ -630,5 +692,29 @@
       </div>
     </footer>
   </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById('themeToggle');
+      const saved = localStorage.getItem('bloopy-theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const initial = saved || (prefersDark ? 'dark' : 'light');
+
+      function applyTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        btn.textContent = theme === 'dark' ? '☀️' : '🌙';
+        btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+      }
+
+      applyTheme(initial);
+
+      btn.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('bloopy-theme', next);
+        applyTheme(next);
+      });
+    })();
+  </script>
 </body>
 </html>
